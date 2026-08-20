@@ -4,6 +4,7 @@ import { Services } from "@/components/Services";
 import { Extras } from "@/components/Extras";
 import Pricing from "@/components/Pricing";
 import FeaturedProjects from "@/components/FeaturedProjects";
+import Testimonials from "@/components/Testimonials";
 
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <Extras />
       <Pricing />
       <FeaturedProjects />
+      <Testimonials />
     </div>
   );
 }

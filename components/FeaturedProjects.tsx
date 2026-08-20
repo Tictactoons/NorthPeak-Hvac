@@ -103,26 +103,28 @@ const FeaturedProjects = () => {
 
   return (
     <>
-      <div className="flex justify-center gap-8 border-b">
-        {Object.entries(projectCategories).map(([key, category]) => (
-          <button
-            key={key}
-            onClick={() =>
-              setActiveCategory(key as keyof typeof projectCategories)
-            }
-            className={`relative pb-3 text-sm font-medium transition-colors sm:text-base ${
-              activeCategory === key
-                ? "text-primary"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {category.name}
+      <div className="mt-10 overflow-x-auto px-5 border-b">
+        <div className="flex min-w-max justify-center gap-8">
+          {Object.entries(projectCategories).map(([key, category]) => (
+            <button
+              key={key}
+              onClick={() =>
+                setActiveCategory(key as keyof typeof projectCategories)
+              }
+              className={`relative pb-3 text-sm font-medium transition-colors md:text-md lg:text-xl xl:text-2xl ${
+                activeCategory === key
+                  ? "text-primary"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {category.name}
 
-            {activeCategory === key && (
-              <span className="absolute bottom-0 left-0 h-0.5 w-full bg-primary" />
-            )}
-          </button>
-        ))}
+              {activeCategory === key && (
+                <span className="absolute bottom-0 left-0 h-0.5 w-full bg-primary" />
+              )}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
