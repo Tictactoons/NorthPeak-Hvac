@@ -82,7 +82,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
             <div className="mt-12 text-center">
               <Link href="/contact">
-                <Button size="lg" className="px-4 ">
+                <Button size="lg" className="px-4">
                   Book a Service
                   <ArrowUpRight />
                 </Button>

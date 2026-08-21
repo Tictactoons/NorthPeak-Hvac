@@ -1,4 +1,6 @@
 import { Services } from "@/components/Services";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function ServicesPage() {
   return (
@@ -19,8 +21,33 @@ export default function ServicesPage() {
           </p>
         </div>
       </section>
-
       <Services showHeader={false} />
+
+      <section className="bg-primary py-16">
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-primary-foreground sm:text-4xl">
+            Ready to Get Started?
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-2xl text-primary-foreground/80">
+            Whether you need a repair, a new installation, or routine
+            maintenance, NorthPeak is ready to help keep your home or business
+            comfortable.
+          </p>
+
+          <div className="mt-8 flex justify-center gap-4 ">
+
+            <Link href="/contact">
+              <Button
+                size="lg"
+                className="border-primary-foreground text-primary-foreground hover:bg-white hover:text-gray-950 px-3 hover:px-5 transition-all duration-300"
+              >
+                Book a Service
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

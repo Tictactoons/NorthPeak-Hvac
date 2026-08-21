@@ -60,7 +60,7 @@ export function Services({ showHeader = true }: ServicesProps) {
                   </p>
 
                   <Link
-                    href="/services"
+                    href={`/services/${service.slug}`}
                     className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
                   >
                     Learn More
