@@ -1,63 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  Snowflake,
-  Flame,
-  Wrench,
-  ArrowRight,
-  PipetteIcon,
-  BrushCleaning,
-  PhoneCallIcon,
-} from "lucide-react";
-
+import { services } from "@/data/service";
 import { Card, CardContent } from "@/components/ui/card";
+import { ArrowRight } from "lucide-react";
 
 export function Services() {
-  const services = [
-    {
-      title: "Air Conditioning",
-      description:
-        "Installation, repairs, and maintenance to keep your home cool year-round.",
-      icon: Snowflake,
-      image: "/images/air-conditioning.jpg",
-    },
-    {
-      title: "Heating Systems",
-      description:
-        "Reliable furnace and heating solutions for homes and businesses.",
-      icon: Flame,
-      image: "/images/air-conditioning.jpg",
-    },
-    {
-      title: "HVAC Repairs",
-      description:
-        "Fast diagnostics and expert repairs for all major HVAC brands.",
-      icon: Wrench,
-      image: "/images/air-conditioning.jpg",
-    },
-    {
-      title: "Plumbing Installation",
-      description:
-        "Expert plumbing installation services for residential and commercial properties.",
-      icon: PipetteIcon,
-      image: "/images/air-conditioning.jpg",
-    },
-    {
-      title: "Drain Cleaning",
-      description:
-        "Expert drain cleaning services to keep your plumbing flowing smoothly.",
-      icon: BrushCleaning,
-      image: "/images/air-conditioning.jpg",
-    },
-    {
-      title: "Consultation & Maintenance",
-      description:
-        "Comprehensive HVAC system evaluations and routine maintenance services.",
-      icon: PhoneCallIcon,
-      image: "/images/air-conditioning.jpg",
-    },
-  ];
-
   return (
     <section className="py-20">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">

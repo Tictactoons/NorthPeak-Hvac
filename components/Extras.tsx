@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-
+import { trustPoints } from "@/data/company";
 import { Button } from "@/components/ui/button";
 import { Check, ArrowUpRight } from "lucide-react";
 
@@ -33,12 +33,8 @@ export function Extras() {
           </p>
 
           {/* Trust Points */}
-          <div className="mt-8 flex-row items-center gap-6">
-            {[
-              "Licensed Technicians",
-              "24/7 Emergency Service",
-              "Upfront Pricing",
-            ].map((point) => (
+          <div className="mt-8 flex flex-col gap-3 sm:gap-4">
+            {trustPoints.map((point) => (
               <div key={point} className="flex items-center gap-2">
                 <Check className="h-5 w-5 text-primary" />
                 <span className="text-base sm:text-base md:text-lg lg:text-lg">{point}</span>

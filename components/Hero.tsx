@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-
+import { trustPointsHero } from "@/data/company";
 import { Button } from "@/components/ui/button";
 import { Phone, Check } from "lucide-react";
 
@@ -25,14 +25,17 @@ export function Hero() {
 
           {/* Buttons */}
           <div className="mt-8 flex flex-col gap-4 sm:flex-row w-full">
-            <Button size="lg">
-              <Link href="/contact" className="px-4">Book a Service</Link>
+            <Button size="lg" asChild>
+              <Link href="/contact" className="px-4">
+                Book a Service
+              </Link>
             </Button>
 
             <Button
               variant="outline"
               size="lg"
               className="flex items-center gap-2  hover:bg-green-50 hover:text-green-700"
+              asChild
             >
               <Link href="tel:+1234567890" className="px-4 flex gap-2">
                 <Phone className="h-4 w-4" />
@@ -43,19 +46,12 @@ export function Hero() {
 
           {/* Trust Points */}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-6 items-center">
-            <div className="flex items-center gap-2">
-              <Check className="h-5 w-5 text-primary" />
-              <span className="text-sm sm:text-xs lg:text-lg w-full">
-                Licensed Technicians
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Check className="h-5 w-5 text-primary" />
-              <span className="text-sm sm:text-xs sm:flex-row lg:text-lg w-full">
-                24/7 Emergency Service
-              </span>
-            </div>
+            {trustPointsHero.map((point) => (
+              <div key={point} className="flex items-center gap-2">
+                <Check className="h-5 w-5 text-primary" />
+                <span className="text-sm lg:text-lg">{point}</span>
+              </div>
+            ))}
           </div>
         </div>
 

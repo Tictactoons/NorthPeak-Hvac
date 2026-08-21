@@ -2,98 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-
-const projectCategories = {
-  residential: {
-    name: "Residential HVAC",
-    projects: [
-      {
-        title: "Central AC Installation",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "Home Furnace Installation",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "Residential AC Repair",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "Ductwork Installation",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "Heat Pump Installation",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "Home HVAC Maintenance",
-        image: "/images/hvacimage.webp",
-      },
-    ],
-  },
-
-  commercial: {
-    name: "Commercial HVAC",
-    projects: [
-      {
-        title: "Commercial Rooftop Unit",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "Office HVAC Installation",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "Warehouse Cooling System",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "Commercial Air Conditioning",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "Building HVAC Upgrade",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "Commercial HVAC Maintenance",
-        image: "/images/hvacimage.webp",
-      },
-    ],
-  },
-
-  maintenance: {
-    name: "Service & Maintenance",
-    projects: [
-      {
-        title: "Annual HVAC Inspection",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "AC System Tune-Up",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "Furnace Maintenance",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "Filter Replacement",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "System Performance Check",
-        image: "/images/hvacimage.webp",
-      },
-      {
-        title: "Preventive HVAC Service",
-        image: "/images/hvacimage.webp",
-      },
-    ],
-  },
-};
+import { projectCategories } from "@/data/projects";
 
 const FeaturedProjects = () => {
   const [activeCategory, setActiveCategory] =
@@ -111,7 +20,7 @@ const FeaturedProjects = () => {
               onClick={() =>
                 setActiveCategory(key as keyof typeof projectCategories)
               }
-              className={`relative pb-3 text-sm font-medium transition-colors md:text-md lg:text-xl xl:text-2xl ${
+              className={`relative pb-3 text-sm font-medium transition-colors md:text-md lg:text-xl ${
                 activeCategory === key
                   ? "text-primary"
                   : "text-muted-foreground hover:text-foreground"
@@ -131,7 +40,7 @@ const FeaturedProjects = () => {
         {activeProjects.map((project) => (
           <div
             key={project.title}
-            className="group relative aspect-[4/3] overflow-hidden rounded-sm"
+            className="group relative aspect-4/3 overflow-hidden rounded-sm"
           >
             <Image
               src={project.image}

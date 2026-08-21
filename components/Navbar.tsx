@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Menu } from "lucide-react";
-
+import { navLinks } from "@/data/navigation";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -13,27 +13,8 @@ import {
 } from "@/components/ui/sheet";
 
 export function Navbar() {
-  const navLinks = [
-    {
-      name: "Home",
-      href: "/",
-    },
-    {
-      name: "Services",
-      href: "/services",
-    },
-    {
-      name: "About",
-      href: "/about",
-    },
-    {
-      name: "Projects",
-      href: "/projects",
-    },
-  ];
-
   return (
-    <nav className="flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <nav className="flex items-center border-b justify-between px-4 py-4 sm:px-6 lg:px-8 sticky top-0 z-50 bg-background/55 backdrop-blur">
       {/* Logo */}
       <Link href="/" className="text-lg font-bold sm:text-xl">
         NorthPeak
@@ -51,7 +32,12 @@ export function Navbar() {
           </Link>
         ))}
 
-        <Button className="bg-primary text-white text-sm px-5 rounded-lg hover:bg-blue-950">Contact</Button>
+        <Button
+          asChild
+          className="bg-primary text-white text-sm px-5 rounded-lg hover:bg-blue-950"
+        >
+          <Link href="/contact">Contact</Link>
+        </Button>
       </div>
 
       {/* Mobile Navigation */}
@@ -81,7 +67,9 @@ export function Navbar() {
               ))}
 
               <Link href="/contact">
-                <Button className="mt-2 px-4 hover:bg-blue-950">Contact</Button>
+                <Button asChild className="mt-2 px-4 hover:bg-blue-950">
+                  <Link href="/contact">Contact</Link>
+                </Button>
               </Link>
             </div>
           </SheetContent>

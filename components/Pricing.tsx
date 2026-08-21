@@ -4,48 +4,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
+import { pricingPlans } from "@/data/pricing";
 
 const Pricing = () => {
   const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
-
-  const pricingPlans = [
-    {
-      name: "Residential Plumbing",
-      description: "Reliable HVAC care for your home.",
-      monthly: 149,
-      annual: 1490,
-      features: [
-        "Complete HVAC inspection",
-        "Filter replacement",
-        "System performance check",
-        "Priority scheduling",
-      ],
-    },
-    {
-      name: "Commercial Plumbing",
-      description: "Professional HVAC solutions for your business.",
-      monthly: 299,
-      annual: 2990,
-      features: [
-        "Commercial HVAC inspection",
-        "Preventive maintenance",
-        "System performance monitoring",
-        "Priority service",
-      ],
-    },
-    {
-      name: "Service & Maintenance",
-      description: "Keep your HVAC system running efficiently year-round.",
-      monthly: 99,
-      annual: 990,
-      features: [
-        "Routine system maintenance",
-        "Filter replacement",
-        "Safety inspection",
-        "Repair recommendations",
-      ],
-    },
-  ];
 
   return (
     <section className="py-20">
