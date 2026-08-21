@@ -25,7 +25,7 @@ export function Hero() {
 
           {/* Buttons */}
           <div className="mt-8 flex flex-col gap-4 sm:flex-row w-full">
-            <Button size="lg" asChild>
+            <Button size="lg">
               <Link href="/contact" className="px-4">
                 Book a Service
               </Link>
@@ -35,7 +35,6 @@ export function Hero() {
               variant="outline"
               size="lg"
               className="flex items-center gap-2  hover:bg-green-50 hover:text-green-700"
-              asChild
             >
               <Link href="tel:+1234567890" className="px-4 flex gap-2">
                 <Phone className="h-4 w-4" />

@@ -33,7 +33,6 @@ export function Navbar() {
         ))}
 
         <Button
-          asChild
           className="bg-primary text-white text-sm px-5 rounded-lg hover:bg-blue-950"
         >
           <Link href="/contact">Contact</Link>
@@ -67,7 +66,7 @@ export function Navbar() {
               ))}
 
               <Link href="/contact">
-                <Button asChild className="mt-2 px-4 hover:bg-blue-950">
+                <Button className="mt-2 px-4 hover:bg-blue-950">
                   <Link href="/contact">Contact</Link>
                 </Button>
               </Link>

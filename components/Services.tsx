@@ -1,13 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
-import { services } from "@/data/service";
+import { services } from "@/data/services";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
 
-export function Services() {
+interface ServicesProps {
+  showHeader?: boolean;
+}
+
+export function Services({ showHeader = true }: ServicesProps) {
   return (
     <section className="py-20">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        {showHeader && (
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">
             Our Services
@@ -23,6 +28,7 @@ export function Services() {
             every season.
           </p>
         </div>
+        )}
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => {
@@ -60,7 +66,6 @@ export function Services() {
                     Learn More
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  
                 </CardContent>
               </Card>
             );

@@ -80,7 +80,7 @@ const FeaturedBlog = () => {
 
         {/* View All Button */}
         <div className="mt-12 text-center">
-          <Button variant="outline" asChild>
+          <Button variant="outline">
             <Link href="/blog">
               See More Blogs
             </Link>
