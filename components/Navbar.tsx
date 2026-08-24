@@ -43,10 +43,13 @@ export function Navbar() {
       <div className="md:hidden">
         <Sheet>
           <SheetTrigger>
-            <Button variant="ghost" size="icon">
+             <button
+    type="button"
+    className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-input bg-background"
+  >
               <Menu className="h-6 w-6" />
               <span className="sr-only">Open menu</span>
-            </Button>
+            </button>
           </SheetTrigger>
 
           <SheetContent>

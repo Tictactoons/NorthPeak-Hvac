@@ -4,6 +4,14 @@ import Link from "next/link";
 import { featuredPosts } from "@/data/blog";
 import { ArrowRight } from "lucide-react";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Blog",
+  description:
+    "Read helpful HVAC tips, maintenance advice, energy-saving ideas, and home comfort insights from NorthPeak Heating & Air.",
+};
+
 export default function BlogPage() {
   return (
     <main>

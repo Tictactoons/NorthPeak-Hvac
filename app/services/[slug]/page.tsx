@@ -3,11 +3,32 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import type { Metadata } from "next";
 
 interface ServicePageProps {
   params: Promise<{
     slug: string;
   }>;
+}
+
+export async function generateMetadata({
+  params,
+}: ServicePageProps): Promise<Metadata> {
+  const { slug } = await params;
+
+  const service = services.find((service) => service.slug === slug);
+
+  if (!service) {
+    return {
+      title: "Service Not Found",
+      description: "The requested service could not be found.",
+    };
+  }
+
+  return {
+    title: service.title,
+    description: service.description,
+  };
 }
 
 export default async function ServicePage({ params }: ServicePageProps) {

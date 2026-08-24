@@ -3,9 +3,11 @@ import { useState } from "react";
 import { companyInfo } from "@/data/company";
 import { Mail, MapPin, Phone } from "lucide-react";
 
+
 export default function ContactPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const initialFormData = {
     name: "",
@@ -49,7 +51,7 @@ export default function ContactPage() {
     }));
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (
@@ -58,14 +60,53 @@ export default function ContactPage() {
       !isPhoneValid ||
       !isServiceSelected ||
       !isMessageValid
-    )
-      setTouched(initialTouched);
+    ) {
+      setTouched({
+        name: true,
+        email: true,
+        phone: true,
+        service: true,
+        message: true,
+      });
+
+      return;
+    }
 
     setIsSubmitting(true);
-    setFormData(initialFormData);
-    setTouched(initialTouched);
-    setIsSubmitted(true);
-    setIsSubmitting(false);
+    setErrorMessage("");
+    setIsSubmitted(false);
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message);
+      }
+
+      setFormData(initialFormData);
+      setTouched(initialTouched);
+      setIsSubmitted(true);
+      setErrorMessage("");
+    } catch (error) {
+      console.error("Form submission error:", error);
+
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const isNameValid =
@@ -162,6 +203,13 @@ export default function ContactPage() {
                 possible.
               </div>
             )}
+
+            {errorMessage && (
+              <div className="mb-6 rounded-md border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
+                {errorMessage}
+              </div>
+            )}
+
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="text-sm font-medium">

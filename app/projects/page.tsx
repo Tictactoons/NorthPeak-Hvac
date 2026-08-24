@@ -2,6 +2,13 @@ import Image from "next/image";
 import { projectCategories } from "@/data/projects";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Explore NorthPeak Heating & Air's completed HVAC, heating, cooling, and plumbing projects.",
+};
 
 export default function ProjectsPage() {
   return (
@@ -74,7 +81,6 @@ export default function ProjectsPage() {
           </p>
 
           <div className="mt-8 flex justify-center gap-4 ">
-
             <Link href="/contact">
               <Button
                 size="lg"

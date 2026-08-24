@@ -2,6 +2,14 @@ import { Services } from "@/components/Services";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Explore NorthPeak Heating & Air's professional HVAC, heating, cooling, and plumbing services.",
+};
+
 export default function ServicesPage() {
   return (
     <main>

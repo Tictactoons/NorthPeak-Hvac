@@ -2,6 +2,13 @@ import Image from "next/image";
 import { companyStory, trustPoints, companyValues } from "@/data/company";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Learn more about NorthPeak Heating & Air and our commitment to reliable home comfort services.",
+};
 
 export default function AboutPage() {
   return (
